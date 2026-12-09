@@ -9,6 +9,9 @@ const state = {
   claims: []
 };
 
+let photoPreviewReady = false;
+let photoPreviewProcessing = false;
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -178,7 +181,13 @@ function switchView(viewName) {
   });
 
   $$(".nav-button").forEach((button) => {
-    button.classList.toggle("active", button.dataset.view === viewName);
+    const active = button.dataset.view === viewName;
+    button.classList.toggle("active", active);
+    if (active) {
+      button.setAttribute("aria-current", "page");
+    } else {
+      button.removeAttribute("aria-current");
+    }
   });
 
   window.scrollTo({ top: 0, behavior: "auto" });
@@ -276,6 +285,11 @@ function createFilePreview(file) {
       return;
     }
 
+    if (file.size === 0) {
+      reject(new Error("Файл фото порожній."));
+      return;
+    }
+
     if (file.size > 5 * 1024 * 1024) {
       reject(new Error("Розмір фото має бути не більше 5 МБ."));
       return;
@@ -322,9 +336,16 @@ function handleFoundSubmit(event) {
 
   const noteError = validateText(values.note || "", 0);
   if (values.note && noteError) errors.push(`Примітка: ${noteError}`);
+  if (values.note && values.note.trim().length > 300) errors.push("Примітка має містити не більше 300 символів.");
 
   const photo = $("#found-photo").files[0];
-  if (!photo) errors.push("Додайте фото речі.");
+  if (!photo) {
+    errors.push("Додайте фото речі.");
+  } else if (photoPreviewProcessing) {
+    errors.push("Зачекайте, поки фото завершить попередню обробку.");
+  } else if (!photoPreviewReady) {
+    errors.push("Обробіть фото ще раз або виберіть допустимий JPEG, PNG або WebP-файл.");
+  }
 
   $("#found-errors").textContent = errors.join(" ");
   if (errors.length) return;
@@ -345,6 +366,8 @@ function handleFoundSubmit(event) {
   state.items.push(item);
   saveState();
   form.reset();
+  photoPreviewReady = false;
+  photoPreviewProcessing = false;
   $("#photo-preview").hidden = true;
   $("#photo-preview").removeAttribute("data-preview");
   $("#found-errors").textContent = "";
@@ -462,6 +485,32 @@ function submitClaim(event) {
   const detail = $("#claim-detail").value.trim();
   if (detail.length < 5) {
     $("#claim-errors").textContent = "Опишіть унікальну деталь щонайменше з 5 символів.";
+    return;
+  }
+  if (detail.length > 200) {
+    $("#claim-errors").textContent = "Унікальна деталь має містити не більше 200 символів.";
+    return;
+  }
+
+  const risks = containsPersonalData(detail);
+  if (risks.phone) {
+    $("#claim-errors").textContent = "Не вказуйте номер телефону в перевірочній деталі.";
+    return;
+  }
+  if (risks.email) {
+    $("#claim-errors").textContent = "Не вказуйте адресу електронної пошти в перевірочній деталі.";
+    return;
+  }
+  if (risks.contactLink) {
+    $("#claim-errors").textContent = "Не додавайте посилання в перевірочну деталь.";
+    return;
+  }
+  if (risks.address) {
+    $("#claim-errors").textContent = "Не вказуйте домашню адресу в перевірочній деталі.";
+    return;
+  }
+  if (risks.telegram) {
+    $("#claim-errors").textContent = "Не вказуйте Telegram або інший месенджер у перевірочній деталі.";
     return;
   }
 
@@ -668,18 +717,35 @@ function bindEvents() {
   $("#found-photo").addEventListener("change", async (event) => {
     const file = event.target.files[0];
     const preview = $("#photo-preview");
-    if (!file) return;
+    const submitButton = $("#found-form button[type='submit']");
+
+    photoPreviewReady = false;
+    preview.hidden = true;
+    preview.removeAttribute("data-preview");
+
+    if (!file) {
+      photoPreviewProcessing = false;
+      submitButton.disabled = false;
+      return;
+    }
+
+    photoPreviewProcessing = true;
+    submitButton.disabled = true;
 
     try {
       const dataUrl = await createFilePreview(file);
       preview.src = dataUrl;
       preview.dataset.preview = dataUrl;
       preview.hidden = false;
+      photoPreviewReady = true;
     } catch (error) {
       event.target.value = "";
       preview.hidden = true;
       preview.removeAttribute("data-preview");
       $("#found-errors").textContent = error.message;
+    } finally {
+      photoPreviewProcessing = false;
+      submitButton.disabled = false;
     }
   });
 

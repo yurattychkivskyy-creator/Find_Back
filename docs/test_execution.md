@@ -63,4 +63,15 @@ The following were not executed or were not objectively available:
 - Several desktop/browser/assistive-technology combinations.
 - Remaining boundary, unsupported-image, email/address PII, and network-inspection cases.
 
-Application source was modified only for the two confirmed defect fixes. No unrelated feature behavior was intentionally added.
+## Додаткова верифікація 2026-12-09
+
+- Chromium перевірено при ширині 390px: горизонтального переповнення немає.
+- Chromium перевірено при ширині 1440px: desktop layout завантажується без горизонтального переповнення.
+- Перевірено порожні found/lost форми та короткі lost-описи.
+- Перевірено локальні збіги для lost-запиту категорії `Одяг`.
+- Перевірено пряме перевищення межі found-location (101 символ) та description (301 символ) — створення оголошення не відбулося.
+- Перевірено відхилення текстового файлу замість фото з повідомленням про дозволені формати.
+- Перевірено claim-detail довжиною 201 символ — заявка не створюється.
+- Перевірено повний claim workflow: pending → approved → returned; річ залишає public feed, а перевірочна деталь не збережена в LocalStorage.
+
+Application source was modified for the two confirmed defect fixes and for additional input-boundary, photo-preview and accessibility safeguards. No unrelated feature behavior was intentionally added.

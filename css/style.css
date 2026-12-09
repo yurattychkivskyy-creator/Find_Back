@@ -18,6 +18,23 @@
   box-sizing: border-box;
 }
 
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  transform: translateY(-150%);
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 body {
   margin: 0;
   min-width: 320px;
@@ -36,6 +53,11 @@ input,
 select,
 textarea {
   font: inherit;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 button,
