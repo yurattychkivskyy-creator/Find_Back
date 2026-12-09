@@ -1,43 +1,43 @@
-# 01. Обґрунтування проблеми та цінність продукту (FindBack)
+# 01. Problem Statement and Product Value (FindBack)
 
-## 1. Опис проблеми
-У шкільному середовищі регулярно губляться особисті речі: одяг, взуття, рюкзаки, пенали, телефони, ключі, підручники та спортивна форма. Наразі процес пошуку та повернення цих речей є хаотичним і неефективним. Відсутність централізованої, структурованої системи призводить до того, що цінні речі довго залишаються неповернутими, навіть якщо їх вже знайшли, а процес комунікації між тими, хто знайшов, і тими, хто загубив, супроводжується ризиками для безпеки та приватності дітей.
+## 1. Problem Description
+In a school environment, personal belongings are regularly lost: clothing, shoes, backpacks, pencil cases, phones, keys, textbooks, and sports uniforms. Currently, the process of finding and returning these items is chaotic and inefficient. The lack of a centralized, structured system causes valuable items to remain unreturned for a long time even after being found, while communication between finders and owners carries risks to children's safety and privacy.
 
-## 2. Цільова аудиторія
-Продукт орієнтований на учасників шкільної спільноти, яких можна поділити на дві групи:
+## 2. Target Audience
+The product is designed for members of the school community, who can be divided into two groups:
 
-**Основні користувачі:**
-* **Учні:** безпосередньо гублять або знаходять речі.
-* **Батьки:** часто ініціюють пошук речей від імені своїх дітей.
-* **Вчителі та класні керівники:** допомагають організувати пошук у межах своїх класів.
-* **Технічний персонал школи:** прибиральниці, вахтери, чергові, які фізично знаходять речі найчастіше.
-* **Адміністратор / модератор системи:** відповідальна особа, яка перевіряє оголошення, контролює видачу речей та дотримання правил.
+**Primary Users:**
+* **Students:** directly lose or find items.
+* **Parents:** often initiate searches on behalf of their children.
+* **Teachers and homeroom teachers:** help organize searches within their classes.
+* **School support staff:** cleaners, security guards, and duty staff, who physically find items most often.
+* **System administrator / moderator:** the responsible person who reviews listings, oversees item handovers, and enforces rules.
 
-**Побічні стейкхолдери:**
-* Адміністрація школи.
-* Соціальний педагог або шкільний психолог.
-* IT-відповідальний (якщо технічну підтримку бота здійснює школа).
+**Secondary Stakeholders:**
+* School administration.
+* Social worker or school psychologist.
+* IT coordinator (if technical support for the bot is handled by the school).
 
-## 3. Наявні способи вирішення
-На даний момент для вирішення проблеми втрати речей у школах використовуються такі методи:
-1. **Шкільні чати** у месенджерах (Telegram, Viber, WhatsApp).
-2. **Усні повідомлення** між учнями, вчителями та батьками.
-3. **Паперові оголошення** на інформаційних стендах школи.
-4. **Фізичний «куточок загублених речей»** (коробка або полиця в певному місці школи).
+## 3. Existing Solutions
+Currently, schools use the following methods to handle lost items:
+1. **School chats** in messengers (Telegram, Viber, WhatsApp).
+2. **Word of mouth** among students, teachers, and parents.
+3. **Paper notices** on school bulletin boards.
+4. **Physical "Lost and Found" corner** (a box or shelf in a designated area of the school).
 
-## 4. Недоліки наявних рішень
-Існуючі підходи мають системні вади, які роблять їх неефективними:
-* **Інформаційний шум:** повідомлення в чатах швидко губляться в загальному потоці листування.
-* **Відсутність структури:** немає єдиного каталогу знахідок, неможливо фільтрувати речі за категорією, місцем або датою.
-* **Загроза приватності:** користувачі часто публікують імена, номери телефонів або фото, на яких видно особисті дані дітей.
-* **Непрозорість статусу:** важко зрозуміти, чи річ уже повернули власнику, що призводить до дублювання зусиль.
-* **Відсутність безпеки:** немає надійного механізму підтвердження права власності, що створює ризик шахрайства або помилкової видачі речі.
+## 4. Shortcomings of Existing Solutions
+Current approaches have systemic flaws that make them ineffective:
+* **Information noise:** messages in chats quickly get lost in the general conversation stream.
+* **Lack of structure:** there is no unified catalog of found items; it is impossible to filter by category, location, or date.
+* **Privacy threats:** users frequently post names, phone numbers, or photos showing children's personal data.
+* **Lack of status transparency:** it is hard to tell whether an item has already been returned to its owner, leading to duplicated effort.
+* **Lack of security:** there is no reliable mechanism to verify ownership, creating a risk of fraud or handing an item to the wrong person.
 
-## 5. Цінність продукту
-Telegram-бот **FindBack** усуває недоліки існуючих методів, надаючи таку цінність:
+## 5. Product Value
+The **FindBack** Telegram bot eliminates the shortcomings of existing methods by providing the following value:
 
-* **Структурованість та пошукоздатність:** Заміна хаотичних чатів на єдиний каталог із фільтрами за категоріями, місцем і датою, що різко прискорює пошук.
-* **Безпека та приватність за замовчуванням:** Анонімний зв’язок через бота без розкриття номерів телефонів або імен. Обов’язкова премодерація фото для запобігання витоку персональних даних.
-* **Надійне підтвердження власності:** Механізм запиту унікальних деталей (яких немає в публічному описі) перед видачею речі, що мінімізує ризик шахрайства.
-* **Низький поріг входження:** Продукт працює в Telegram — месенджері, яким цільова аудиторія вже користується щодня. Не потрібно встановлювати нові додатки.
-* **Контроль та аналітика для школи:** Чіткий життєвий цикл оголошення (активне → на перевірці → повернено → архів) та можливість отримання знеособленої статистики (які речі губляються найчастіше і в яких місцях), що допомагає школі покращувати інфраструктуру.
+* **Structure and Searchability:** Replaces chaotic chats with a unified catalog featuring filters by category, location, and date, dramatically speeding up searches.
+* **Security and Privacy by Default:** Anonymous communication through the bot without exposing phone numbers or names. Mandatory pre-moderation of photos to prevent personal data leaks.
+* **Reliable Ownership Verification:** A mechanism that asks for unique details (not included in the public description) before handing over an item, minimizing the risk of fraud.
+* **Low Barrier to Entry:** The product runs in Telegram—a messenger the target audience already uses daily. No need to install new apps.
+* **Control and Analytics for the School:** A clear listing lifecycle (active → under review → returned → archived) and access to anonymized statistics (which items are lost most often and in which locations), helping the school improve its infrastructure.

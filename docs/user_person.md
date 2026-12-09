@@ -1,117 +1,117 @@
-## Цільова аудиторія
-Учні, батьки та шкільний персонал (вчителі, чергові, вахтери), які стикаються з пошуком або поверненням загублених речей у школі.
+## Target Audience
+Students, parents, and school staff (teachers, duty officers, security guards) who deal with finding or returning lost items at school.
 
-## Персона 1: Іван
+## Persona 1: Ivan
 
-### Особиста інформація
-- Ім'я: Іван
-- Вік: 15 років
-- Рід занять: учень 9 класу
+### Personal Information
+- Name: Ivan
+- Age: 15
+- Occupation: 9th-grade student
 
-### Цілі
-- Швидко знаходити свої загублені речі в школі.
-- Не витрачати час на розпитування в десятках чатів.
-- Повернути загублену річ без зайвих незручностей.
+### Goals
+- Quickly find his lost items at school.
+- Avoid spending time asking around in dozens of chats.
+- Get his lost item back without unnecessary hassle.
 
-### Потреби та труднощі
-- Часто забуває речі в роздягальні, спортзалі або кабінетах.
-- Повідомлення про знахідки в загальних чатах швидко губляться.
-- Не хоче світити свій номер телефону чи особистий акаунт усім підряд.
+### Needs and Pain Points
+- Frequently forgets belongings in the locker room, gym, or classrooms.
+- Found-item messages in general chats quickly get buried.
+- Does not want to expose his phone number or personal account to everyone.
 
-### Поточне рішення
-- Пише в класний чат у Telegram.
-- Ходить і питає у вахтера або в прибиральниць.
-- Шукає в «куточку загублених речей».
+### Current Solution
+- Writes in the class Telegram chat.
+- Goes around asking the security guard or cleaning staff.
+- Checks the "lost and found" corner.
 
-### Очікуваний результат
-- Швидкий пошук по фото та категоріях.
-- Зручний зв’язок через бота без розкриття контактів.
-- Швидке повернення речі.
+### Expected Outcome
+- Quick search by photos and categories.
+- Convenient communication through the bot without revealing contact details.
+- Fast return of the item.
 
-### Поведінка користувача
-- Постійно сидить у Telegram з телефону.
-- Не хоче встановлювати окремі програми заради одного разу.
-- Любить простий і зрозумілий інтерфейс без зайвих кроків.
+### User Behavior
+- Constantly uses Telegram on his phone.
+- Does not want to install separate apps just for one-time use.
+- Prefers a simple, intuitive interface with no extra steps.
 
-### Технічні навички
-- Добре володіє смартфоном.
-- Активно користується месенджерами.
-- Швидко розбирається в ботах і базових сервісах.
-
----
-
-## Персона 2: Олена
-
-### Особиста інформація
-- Ім'я: Олена
-- Вік: 39 років
-- Рід занять: мама учня 5 класу
-
-### Цілі
-- Знайти речі дитини, які вона забула в школі.
-- Перевірити, чи не знайшов хтось куртку, пенал або змінне взуття.
-- Безпечно домовитись про передачу речі.
-
-### Потреби та труднощі
-- Дитина не завжди пам’ятає, де саме залишила річ.
-- У батьківському чаті багато флуду, і оголошення губляться.
-- Переживає за безпеку особистих даних дитини в мережі.
-
-### Поточне рішення
-- Пише класному керівнику або в батьківський чат.
-- Приходить до школи і шукає речі особисто.
-- Просить інших батьків подивитися в роздягальні.
-
-### Очікуваний результат
-- Можливість самій створити запит «Я загубив» за дитину.
-- Сповіщення, якщо з’явиться схожа знахідка.
-- Контрольована та безпечна видача речі через школу.
-
-### Поведінка користувача
-- Користується Telegram і Viber щодня.
-- Шукає рішення ввечері, коли дитина приходить додому без речей.
-- Цінує порядок і зрозумілі правила.
-
-### Технічні навички
-- Впевнено користується смартфоном.
-- Вміє робити та надсилати фото в месенджерах.
-- Користується базовими онлайн-сервісами.
+### Technical Skills
+- Proficient with a smartphone.
+- Actively uses messaging apps.
+- Quickly figures out bots and basic online services.
 
 ---
 
-## Персона 3: Марія Петрівна
+## Persona 2: Olena
 
-### Особиста інформація
-- Ім'я: Марія Петрівна
-- Вік: 48 років
-- Рід занять: чергова / працівниця школи
+### Personal Information
+- Name: Olena
+- Age: 39
+- Occupation: Mother of a 5th-grade student
 
-### Цілі
-- Швидко фіксувати знайдені в школі речі.
-- Передавати речі реальним власникам, а не накопичувати їх на вахті.
-- Уникати плутанини та суперечок, чия це річ.
+### Goals
+- Find her child's belongings left behind at school.
+- Check whether someone has found a jacket, pencil case, or indoor shoes.
+- Safely arrange the return of the item.
 
-### Потреби та труднощі
-- Після уроків постійно залишаються куртки, шапки, пляшки та рюкзаки.
-- Немає єдиного списку, де фіксується, що вже знайшли, а що вже віддали.
-- Важко зрозуміти, чи справді за річчю прийшов її власник.
+### Needs and Pain Points
+- Her child does not always remember where exactly they left the item.
+- The parents' chat has a lot of off-topic chatter, and notices get lost.
+- Concerned about the safety of her child's personal data online.
 
-### Поточне рішення
-- Складає знайдені речі в коробку біля вахти.
-- Записує інформацію в зошит або передає через класних керівників.
-- Передає оголошення усно.
+### Current Solution
+- Messages the homeroom teacher or posts in the parents' chat.
+- Comes to school to look for the items in person.
+- Asks other parents to check the locker room.
 
-### Очікуваний результат
-- Простий спосіб за 1 хвилину додати фото і місце знахідки.
-- Підтвердження власності перед видачею.
-- Менше забутих речей, які тижнями лежать у школі.
+### Expected Outcome
+- Ability to create an "I Lost Something" request on behalf of her child.
+- Notifications if a similar found item appears.
+- Controlled and safe item handover through the school.
 
-### Поведінка користувача
-- Користується смартфоном для месенджерів і дзвінків.
-- Потребує максимально простого меню з кількома кнопками.
-- Не має часу на складні налаштування.
+### User Behavior
+- Uses Telegram and Viber daily.
+- Looks for solutions in the evening when her child comes home without their things.
+- Values order and clear rules.
 
-### Технічні навички
-- Вміє користуватися Telegram на телефоні.
-- Вміє зробити фото на камеру телефону.
-- Має базові навички роботи зі смартфоном.
+### Technical Skills
+- Confident smartphone user.
+- Knows how to take and send photos in messaging apps.
+- Uses basic online services.
+
+---
+
+## Persona 3: Mariia Petrivna
+
+### Personal Information
+- Name: Mariia Petrivna
+- Age: 48
+- Occupation: Duty officer / school staff member
+
+### Goals
+- Quickly log items found at school.
+- Hand items over to their real owners instead of piling them up at the reception desk.
+- Avoid confusion and disputes over who owns an item.
+
+### Needs and Pain Points
+- Jackets, hats, water bottles, and backpacks are constantly left behind after classes.
+- There is no unified list tracking what has been found and what has already been returned.
+- Hard to tell whether the person coming for an item is actually its owner.
+
+### Current Solution
+- Places found items in a box near the reception desk.
+- Writes details down in a notebook or passes them along through homeroom teachers.
+- Spreads announcements by word of mouth.
+
+### Expected Outcome
+- A simple way to add a photo and discovery location in 1 minute.
+- Ownership verification before handing an item over.
+- Fewer forgotten items sitting at school for weeks.
+
+### User Behavior
+- Uses her smartphone for messaging and calls.
+- Needs the simplest possible menu with just a few buttons.
+- Has no time for complicated settings.
+
+### Technical Skills
+- Knows how to use Telegram on her phone.
+- Knows how to take a photo with her phone's camera.
+- Has basic smartphone skills.

@@ -1,730 +1,730 @@
 # FindBack
 
-**FindBack** — це Telegram-бот для пошуку та повернення загублених речей у школі.
+**FindBack** is a Telegram bot for finding and returning lost items at school.
 
-Продукт створений для того, щоб замінити хаотичні повідомлення в шкільних чатах структурованою системою, де можна швидко повідомити про знахідку, знайти загублену річ, анонімно узгодити повернення та зафіксувати результат.
-
----
-
-## Зміст
-
-- [Статус проєкту](#статус-проєкту)
-- [Проблема](#проблема)
-- [Рішення](#рішення)
-- [Цільова аудиторія](#цільова-аудиторія)
-- [Ключові принципи](#ключові-принципи)
-- [Функціональність](#функціональність)
-  - [MVP: обов’язкові функції](#mvp-обовязкові-функції)
-  - [Покращення користувацького досвіду](#покращення-користувацького-досвіду)
-  - [Майбутні можливості](#майбутні-можливості)
-- [Конфіденційність і безпека](#конфіденційність-і-безпека)
-  - [Які дані збираються](#які-дані-збираються)
-  - [Які дані не збираються](#які-дані-не-збираються)
-  - [Правила роботи з фото](#правила-роботи-з-фото)
-  - [Правила анонімності](#правила-анонімності)
-  - [Правила видачі речей](#правила-видачі-речей)
-  - [Зберігання та видалення даних](#зберігання-та-видалення-даних)
-- [Ризики та способи їх зниження](#ризика-та-способи-їх-зниження)
-- [Сценарії тестування](#сценарії-тестування)
-- [Високорівневі сценарії використання](#високорівневі-сценарії-використання)
-- [Дорожня карта](#дорожня-карта)
-- [Орієнтовний технічний стек](#орієнтовний-технічний-стек)
-- [Наступні кроки](#наступні-кроки)
-- [Лицензія](#лицензія)
+The product is designed to replace chaotic messages in school chats with a structured system where users can quickly report a found item, locate a lost belonging, anonymously arrange a return, and record the outcome.
 
 ---
 
-## Статус проєкту
+## Table of Contents
 
-- [x] Аналіз проблеми
-- [x] Генерация варіантів рішення
-- [x] Вибір концепції: Telegram-бот
-- [x] Визначення функціональності MVP
-- [x] Аналіз ризиків безпеки
-- [ ] Детальний проєкт user flow
-- [ ] Технічна архітектура
-- [ ] Розробка прототипу
-- [ ] Тестування
-- [ ] Впровадження в школі
-
-**Поточна фаза:** проєктування та підготовка до розробки.
-
----
-
-## Проблема
-
-У школах речі регулярно губляться: одяг, взуття, рюкзаки, пенали, телефони, ключі, підручники, спортивна форма тощо.
-
-Наразі інформація про знахідки зазвичай поширюється через:
-
-- шкільні чати в Telegram, Viber або WhatsApp;
-- усні повідомлення;
-- паперові оголошення;
-- фізичний «куточок загублених речей».
-
-Ці способи мають серйозні недоліки:
-
-- повідомлення швидко губляться в потоці чату;
-- немає єдиного каталогу знахідок;
-- неможливо фільтрувати речі за категорією, місцем або датою;
-- користувачі часто публікують імена, телефони або фото з особистими даними;
-- важко зрозуміти, чи річ уже повернули власнику;
-- немає безпечного механізму підтвердження власності;
-- речі можуть довго лежати без повернення, навіть якщо їх уже знайшли.
+- [Project Status](#project-status)
+- [Problem](#problem)
+- [Solution](#solution)
+- [Target Audience](#target-audience)
+- [Key Principles](#key-principles)
+- [Features](#features)
+  - [MVP: Core Features](#mvp-core-features)
+  - [User Experience Improvements](#user-experience-improvements)
+  - [Future Capabilities](#future-capabilities)
+- [Privacy and Security](#privacy-and-security)
+  - [Data Collected](#data-collected)
+  - [Data Not Collected](#data-not-collected)
+  - [Photo Guidelines](#photo-guidelines)
+  - [Anonymity Rules](#anonymity-rules)
+  - [Item Handover Rules](#item-handover-rules)
+  - [Data Retention and Deletion](#data-retention-and-deletion)
+- [Risks and Mitigations](#risks-and-mitigations)
+- [Test Scenarios](#test-scenarios)
+- [High-Level Use Cases](#high-level-use-cases)
+- [Roadmap](#roadmap)
+- [Tentative Tech Stack](#tentative-tech-stack)
+- [Next Steps](#next-steps)
+- [License](#license)
 
 ---
 
-## Рішення
+## Project Status
 
-**FindBack** — це Telegram-бот, який стає єдиним структурованим каналом для повідомлень про знахідки та втрати в межах школи.
+- [x] Problem analysis
+- [x] Solution ideation
+- [x] Concept selection: Telegram bot
+- [x] MVP feature definition
+- [x] Security risk analysis
+- [ ] Detailed user flow design
+- [ ] Technical architecture
+- [ ] Prototype development
+- [ ] Testing
+- [ ] School rollout
 
-Основна ідея:
-
-> Користувачі не пишуть у хаотичний чат, а створюють стандартизовані записи через бота. Бот допомагає знайти відповідність між «я загубив» і «я знайшов», забезпечує анонімний зв’язок і передає річ лише після підтвердження.
-
-Продукт не змушує школярів, батьків чи вчителів встановлювати новий додаток. Він працює в месенджері, яким вони вже користуються.
-
----
-
-## Цільова аудиторія
-
-### Основні користувачі
-
-- **Учні** — ті, хто губить або знаходить речі.
-- **Батьки** — часто шукають речі від імені дітей.
-- **Вчителі та класні керівники** — допомагають організувати пошук у своєму класі.
-- **Технічний персонал школи** — прибиральники, вахтери, чергові, які часто знаходять речі.
-- **Адміністратор / модератор системи** — відповідальна особа, яка перевіряє оголошення та контролює видачу речей.
-
-### Побічні стейкхолдери
-
-- Адміністрація школи.
-- Соціальний педагог або психолог.
-- Технічна підтримка, якщо бот обслуговується IT-відповідальним.
+**Current phase:** design and pre-development preparation.
 
 ---
 
-## Ключові принципи
+## Problem
 
-FindBack будується навколо таких принципів:
+Items are regularly lost in schools: clothing, shoes, backpacks, pencil cases, phones, keys, textbooks, sports uniforms, etc.
 
-1. **Приватність за замовчуванням**  
-   Особисті дані дітей не повинні бути публічними.
+Currently, information about found items is usually spread through:
 
-2. **Мінімізація даних**  
-   Збирається лише те, що необхідно для пошуку та повернення речі.
+- school chats on Telegram, Viber, or WhatsApp;
+- word of mouth;
+- paper notices;
+- a physical "Lost and Found" corner.
 
-3. **Анонімність**  
-   Користувачі спілкуються через бота, а не напряму один з одним.
+These methods have serious drawbacks:
 
-4. **Модерація**  
-   Нові оголошення та фото перевіряються перед публікацією.
-
-5. **Безпечна видача**  
-   Річ передається лише після підтвердження власності.
-
-6. **Обмежений термін зберігання**  
-   Дані не зберігаються без期限но. Після закриття справи персональна інформація видаляється або анонімізується.
-
-7. **Простота**  
-   Інтерфейс має бути зрозумілим навіть для дітей та батьків, які не є технічно підготовленими.
+- messages quickly get lost in the chat stream;
+- there is no unified catalog of found items;
+- items cannot be filtered by category, location, or date;
+- users often post names, phone numbers, or photos containing personal data;
+- it is hard to tell if an item has already been returned to its owner;
+- there is no secure mechanism to verify ownership;
+- items may sit unclaimed for a long time even after they have been found.
 
 ---
 
-## Функціональність
+## Solution
 
-Нижче наведено функції, розподілені за пріоритетом.
+**FindBack** is a Telegram bot that serves as a single structured channel for reporting found and lost items within a school.
 
----
+Core idea:
 
-### MVP: обов’язкові функції
+> Instead of posting in a chaotic chat, users create standardized records through the bot. The bot helps match "I lost" and "I found" reports, provides anonymous communication, and releases an item only after verification.
 
-Це мінімальний набір функцій, без яких продукт не вирішує проблему.
-
-#### 1. Створення оголошення «Я знайшов»
-
-Користувач може повідомити про знайдену річ.
-
-**Дані оголошення:**
-
-- категорія речі;
-- короткий опис;
-- місце знахідки;
-- дата та час знахідки;
-- 1–2 фото;
-- примітка для модератора.
-
-**Приклад використання:**
-
-> Учень знаходить синю шапку в роздягальні. Він відкриває бота, обирає «Я знайшов», вказує категорію «Одяг», пише «синя шапка», місце «роздягальня, 2 поверх» і додає фото.
+The product does not force students, parents, or teachers to install a new app. It works inside a messenger they already use.
 
 ---
 
-#### 2. Створення запиту «Я загубив»
+## Target Audience
 
-Користувач може повідомити про втрачену річ.
+### Primary Users
 
-**Дані запиту:**
+- **Students** — those who lose or find items.
+- **Parents** — often search for items on behalf of their children.
+- **Teachers and homeroom teachers** — help organize searches within their class.
+- **School support staff** — cleaners, security guards, and duty staff who frequently find items.
+- **System administrator / moderator** — the responsible person who reviews listings and oversees item handovers.
 
-- категорія;
-- опис;
-- особливі прикмети;
-- можливе місце втрати;
-- орієнтовна дата;
-- бажаний спосіб зв’язку через бота.
+### Secondary Stakeholders
 
-**Приклад використання:**
-
-> Батьки помічають, що дитина прийшла без пенала. Вони створюють запит «Я загубив», вказують «пенал», колір, малюнок, клас або місце, де річ могла загубитися.
-
----
-
-#### 3. Перегляд стрічки актуальних знахідок
-
-Користувач може переглядати список речей, які вже знайшли.
-
-**Можливості:**
-
-- картки знахідок;
-- фото;
-- короткий опис;
-- місце знахідки;
-- дата;
-- фільтри за категорією.
-
-**Приклад використання:**
-
-> Учень шукає свою куртку. Він відкриває «Знахідки», обирає фільтр «Одяг» і переглядає останні 20 оголошень.
+- School administration.
+- Social worker or psychologist.
+- Technical support, if the bot is maintained by an IT coordinator.
 
 ---
 
-#### 4. Кнопка «Це моє»
+## Key Principles
 
-Користувач може заявити, що знайдена річ належить йому.
+FindBack is built around the following principles:
 
-**Важливо:**
+1. **Privacy by Default**  
+   Children's personal data must not be public.
 
-- заявник не отримує річ автоматично;
-- бот запитує додаткову деталь для підтвердження;
-- заявка передається модератору або тому, хто знайшов річ.
+2. **Data Minimization**  
+   Only what is necessary to find and return an item is collected.
 
-**Приклад використання:**
+3. **Anonymity**  
+   Users communicate through the bot rather than directly with each other.
 
-> Користувач бачить фото синього пенала і натискає «Це моє». Бот питає: «Який малюнок на внутрішній стороні пенала?» Користувач відповідає, і відповідь надсилається на перевірку.
+4. **Moderation**  
+   New listings and photos are reviewed before publication.
 
----
+5. **Secure Handover**  
+   An item is handed over only after ownership is confirmed.
 
-#### 5. Анонімний зв’язок через бота
+6. **Limited Retention**  
+   Data is not stored indefinitely. Once a case is closed, personal information is deleted or anonymized.
 
-Користувачі можуть узгоджувати повернення речі, не розкриваючи особисті контакти.
-
-**Мінімум для MVP:**
-
-- шаблонні повідомлення;
-- передача відповіді модератору або знайшовшому;
-- відсутність прямого доступу до Telegram-username іншої сторони.
-
-**Приклад використання:**
-
-> Той, хто знайшов річ, отримує повідомлення від бота: «Користувач #A12 претендує на цю річ. Перевірочна відповідь: ...». Він може відповісти через бота, не знаючи телефону заявника.
+7. **Simplicity**  
+   The interface must be intuitive even for children and parents who are not tech-savvy.
 
 ---
 
-#### 6. Базова модерація
+## Features
 
-Перед публікацією оголошення має перевірятися адміністратором.
-
-**Модератор може:**
-
-- схвалити оголошення;
-- відхилити з поясненням;
-- попросити редагувати фото;
-- позначити підозрілий запис;
-- закрити оголошення як дубль.
-
-**Приклад використання:**
-
-> Користувач завантажує фото куртки, на якому видно напис з іменем дитини. Модератор відхиляє публікацію і просить закріпити або замаскувати особисті дані.
+Below are the features organized by priority.
 
 ---
 
-### Покращення користувацького досвіду
+### MVP: Core Features
 
-Ці функції не є критичними для першого запуску, але роблять продукт зручнішим.
+This is the minimum set of features without which the product does not solve the problem.
 
-#### 1. Автоматичне сповіщення про можливий збіг
+#### 1. Create an "I Found Something" Listing
 
-Коли створюється запит «Я загубив», бот перевіряє базу знахідок і пропонує можливі збіги.
+A user can report a found item.
 
-**Приклад використання:**
+**Listing data:**
 
-> Користувач створює запит «загубив чорний рюкзак». Бот одразу показує: «Можливий збіг: знайдено чорний рюкзак у кабінеті 204. Переглянути?»
+- item category;
+- short description;
+- location found;
+- date and time found;
+- 1–2 photos;
+- note for the moderator.
 
----
+**Usage example:**
 
-#### 2. Управління статусом оголошення
-
-Користувач або модератор може змінити статус:
-
-- активне;
-- на перевірці;
-- знайдено;
-- очікує видачі;
-- повернено;
-- архів.
-
-**Приклад використання:**
-
-> Після повернення куртки модератор позначає оголошення як «Повернено». Воно зникає з загальної стрічки.
+> A student finds a blue beanie in the locker room. They open the bot, select "I Found Something", choose the "Clothing" category, write "blue beanie", location "locker room, 2nd floor", and attach a photo.
 
 ---
 
-#### 3. Редагування та скасування оголошення
+#### 2. Create an "I Lost Something" Request
 
-Користувач може виправити опис, додати фото або скасувати запит, якщо річ знайлася вдома.
+A user can report a lost item.
 
-**Приклад використання:**
+**Request data:**
 
-> Батьки створили запит про загублений телефон, але ввечері знайшли його вдома. Вони натискають «Скасувати запит».
+- category;
+- description;
+- distinctive features;
+- possible location lost;
+- approximate date;
+- preferred contact method via the bot.
 
----
+**Usage example:**
 
-#### 4. Нагадування про активні оголошення
-
-Бот може періодично нагадувати користувачам перевірити статус своїх запитів.
-
-**Приклад використання:**
-
-> Через 3 дні бот пише: «Ваш запит про загублену шапку досі активний. Річ знайдено? Так / Ні / Видалити».
-
----
-
-#### 5. Прості аналітичні дані для школи
-
-Адміністрація може бачити статистику без персональних даних:
-
-- скільки речей знайдено;
-- скільки повернено;
-- які категорії губляться найчастіше;
-- які місця найпроблемніші.
-
-**Приклад використання:**
-
-> Школа бачить, що найчастіше губляться спортивні форми у роздягальні, і вирішує покращити маркування шафок.
+> Parents notice their child came home without a pencil case. They create an "I Lost Something" request, specifying "pencil case", color, pattern, classroom, or area where it might have been lost.
 
 ---
 
-### Майбутні можливості
+#### 3. Browse the Active Found-Items Feed
 
-Ці функції плануються після стабілізації MVP.
+Users can browse a list of items that have already been found.
 
-#### 1. Інтеграція з QR-кодами для маркування речей
+**Capabilities:**
 
-Батьки можуть друкувати наклейки з QR-кодом і кріпити їх на речі. Якщо хтось знаходить річ, він сканує код і швидко повідомляє власника через бота.
+- found-item cards;
+- photo;
+- short description;
+- location found;
+- date;
+- category filters.
 
----
+**Usage example:**
 
-#### 2. Тижневий дайджест знахідок
-
-Бот може надсилати короткий звіт у шкільний чат:
-
-- нові знахідки;
-- повернуті речі;
-- речі, які довго чекають власника.
-
----
-
-#### 3. Гейміфікація «Добрий самарянин»
-
-Користувачі, які активно повідомляють про знахідки, можуть отримувати віртуальні бали або подяки.
+> A student is looking for their jacket. They open "Found Items", select the "Clothing" filter, and browse the latest 20 listings.
 
 ---
 
-#### 4. Мультишкільна підтримка
+#### 4. "This Is Mine" Button
 
-Один бот може обслуговувати кілька шкіл, якщо дані кожної школи ізольовані.
+A user can claim that a found item belongs to them.
 
----
+**Important:**
 
-#### 5. Веб-версія або PWA
+- the claimant does not receive the item automatically;
+- the bot asks for an additional detail for verification;
+- the claim is forwarded to the moderator or the finder.
 
-Для зручнішого перегляду великої кількості фото можна додати веб-інтерфейс, пов’язаний із ботом.
+**Usage example:**
 
----
-
-## Конфіденційність і безпека
-
-Оскільки FindBack працює зі шкільним середовищем і неповнолітніми користувачами, безпека даних є критичною вимогою.
+> A user sees a photo of a blue pencil case and taps "This Is Mine". The bot asks: "What pattern is on the inside of the pencil case?" The user answers, and the response is sent for review.
 
 ---
 
-### Які дані збираються
+#### 5. Anonymous Communication via the Bot
 
-| Дані | Навіщо потрібні | Примітка |
+Users can coordinate item returns without revealing personal contact details.
+
+**MVP minimum:**
+
+- templated messages;
+- forwarding the response to the moderator or finder;
+- no direct access to the other party's Telegram username.
+
+**Usage example:**
+
+> The finder receives a message from the bot: "User #A12 is claiming this item. Verification answer: ...". They can reply through the bot without knowing the claimant's phone number.
+
+---
+
+#### 6. Basic Moderation
+
+Before publication, a listing must be reviewed by an administrator.
+
+**A moderator can:**
+
+- approve a listing;
+- reject with an explanation;
+- request photo edits;
+- flag a suspicious record;
+- close a listing as a duplicate.
+
+**Usage example:**
+
+> A user uploads a photo of a jacket showing a label with a child's name. The moderator rejects the post and asks to cover or mask the personal data.
+
+---
+
+### User Experience Improvements
+
+These features are not critical for the initial launch, but they make the product more convenient.
+
+#### 1. Automatic Potential Match Notifications
+
+When an "I Lost Something" request is created, the bot checks the found-items database and suggests potential matches.
+
+**Usage example:**
+
+> A user creates a request "lost black backpack". The bot immediately shows: "Possible match: black backpack found in Room 204. View?"
+
+---
+
+#### 2. Listing Status Management
+
+The user or moderator can update the status:
+
+- active;
+- under review;
+- found;
+- awaiting pickup;
+- returned;
+- archived.
+
+**Usage example:**
+
+> After returning a jacket, the moderator marks the listing as "Returned". It disappears from the public feed.
+
+---
+
+#### 3. Editing and Canceling a Listing
+
+Users can update the description, add a photo, or cancel a request if the item is found at home.
+
+**Usage example:**
+
+> Parents created a request for a lost phone, but found it at home in the evening. They tap "Cancel Request".
+
+---
+
+#### 4. Reminders for Active Listings
+
+The bot can periodically remind users to check the status of their requests.
+
+**Usage example:**
+
+> After 3 days, the bot writes: "Your request for a lost beanie is still active. Has the item been found? Yes / No / Delete".
+
+---
+
+#### 5. Basic Analytics for the School
+
+The administration can view statistics without personal data:
+
+- how many items were found;
+- how many were returned;
+- which categories are lost most often;
+- which locations are the most problematic.
+
+**Usage example:**
+
+> The school sees that sports uniforms are most frequently lost in the locker room and decides to improve locker labeling.
+
+---
+
+### Future Capabilities
+
+These features are planned after the MVP stabilizes.
+
+#### 1. QR Code Integration for Labeling Items
+
+Parents can print QR code stickers and attach them to belongings. If someone finds an item, they scan the code and quickly notify the owner via the bot.
+
+---
+
+#### 2. Weekly Found-Items Digest
+
+The bot can send a brief report to the school chat:
+
+- new found items;
+- returned items;
+- items that have been waiting for their owner for a long time.
+
+---
+
+#### 3. "Good Samaritan" Gamification
+
+Users who actively report found items can earn virtual points or badges of appreciation.
+
+---
+
+#### 4. Multi-School Support
+
+A single bot can serve multiple schools as long as each school's data is isolated.
+
+---
+
+#### 5. Web Version or PWA
+
+For easier browsing of a large number of photos, a web interface connected to the bot can be added.
+
+---
+
+## Privacy and Security
+
+Because FindBack operates in a school environment with underage users, data security is a critical requirement.
+
+---
+
+### Data Collected
+
+| Data | Purpose | Note |
 |---|---|---|
-| Telegram User ID | Ідентифікація користувача в системі | Не показується публічно |
-| Опис речі | Пошук та ідентифікація | Не повинен містити ПІБ, телефон, адресу |
-| Категорія речі | Фільтрація та структуризація | Наприклад: одяг, електроніка, канцелярія |
-| Місце знахідки/втрати | Звуження пошуку | Тільки шкільне місце: кабінет, поверх, роздягальня |
-| Дата і час | Актуальність оголошення | Можна зберігати дату без надмірної точності |
-| Фото речі | Візуальна ідентифікація | Обов’язкова модерація |
-| Статус оголошення | Контроль процесу повернення | Активне, на перевірці, повернено, архів |
-| Повідомлення через бота | Узгодження видачі | Зберігаються лише в межах конкретної справи |
-| Роль користувача | Права доступу | Учень, батьки, вчитель, модератор |
-| Журнал дій модератора | Підзвітність | Хто підтвердив, відхилив, видалив, змінив статус |
+| Telegram User ID | Identifying the user in the system | Not shown publicly |
+| Item description | Search and identification | Must not contain full name, phone, or address |
+| Item category | Filtering and structuring | E.g.: clothing, electronics, stationery |
+| Location found/lost | Narrowing the search | School locations only: room, floor, locker room |
+| Date and time | Listing relevance | Can store date without excessive precision |
+| Item photo | Visual identification | Mandatory moderation |
+| Listing status | Tracking the return process | Active, under review, returned, archived |
+| Bot messages | Coordinating handover | Stored only within the scope of a specific case |
+| User role | Access permissions | Student, parent, teacher, moderator |
+| Moderator action log | Accountability | Who approved, rejected, deleted, or changed status |
 
 ---
 
-### Які дані не збираються
+### Data Not Collected
 
-FindBack не повинен збирати такі дані:
+FindBack must not collect the following data:
 
-- номер телефону;
-- домашню адресу;
-- повне ПІБ дитини;
-- дату народження;
-- паспортні дані;
-- ID-код;
-- серію та номер документів;
-- медичні дані;
-- біометричні дані;
-- геолокацію в реальному часі;
-- доступ до контактів користувача;
-- паролі;
-- токени доступу;
-- фінансову інформацію;
-- фото документів;
-- фото, на яких видно обличчя інших людей;
-- фото, на яких видно імена, телефони, адреси або класи, якщо це не необхідно і не анонімізовано.
-
----
-
-### Правила роботи з фото
-
-Фото є найбільш чутливим типом даних у системі.
-
-**Обов’язкові правила:**
-
-1. На фото не повинно бути видно:
-   - ПІБ;
-   - номерів телефонів;
-   - домашніх адрес;
-   - документів;
-   - облич інших людей;
-   - шкільних журналів;
-   - карток, гаманців з особистими даними;
-   - ключів з адресними мітками.
-
-2. Фото перед публікацією перевіряє модератор.
-
-3. Якщо на фото є особисті дані, публікація відхиляється або фото редагується.
-
-4. Метадані фото, зокрема геолокація, мають видалятися або не зберігатися.
-
-5. Оригінали фото зберігаються лише необхідний час і недоступні публічно.
+- phone number;
+- home address;
+- child's full name;
+- date of birth;
+- passport details;
+- national ID / tax ID;
+- document series and numbers;
+- medical data;
+- biometric data;
+- real-time geolocation;
+- access to the user's contacts;
+- passwords;
+- access tokens;
+- financial information;
+- photos of documents;
+- photos showing other people's faces;
+- photos showing names, phone numbers, addresses, or class names, unless necessary and anonymized.
 
 ---
 
-### Правила анонімності
+### Photo Guidelines
 
-Публічно користувачі не повинні бачити:
+Photos are the most sensitive data type in the system.
 
-- Telegram-username;
-- реальне ім’я;
-- номер телефону;
-- клас дитини, якщо це може її ідентифікувати;
-- адресу;
-- інші особисті дані.
+**Mandatory rules:**
 
-Замість цього система може використовувати внутрішні коди, наприклад:
+1. Photos must not show:
+   - full names;
+   - phone numbers;
+   - home addresses;
+   - documents;
+   - other people's faces;
+   - school gradebooks/registers;
+   - cards or wallets with personal details;
+   - keys with address tags.
 
-- `Користувач #A12`
-- `Оголошення #F-245`
-- `Заявка #R-091`
+2. Photos are reviewed by a moderator before publication.
 
-Реальний зв’язок між користувачем і оголошенням бачить лише модератор або система для службових цілей.
+3. If a photo contains personal data, the post is rejected or the photo is edited.
 
----
+4. Photo metadata, including geolocation, must be stripped or not stored.
 
-### Правила видачі речей
-
-Повернення речі має бути контрольованим.
-
-**Базовий процес:**
-
-1. Користувач натискає «Це моє».
-2. Бот запитує унікальну деталь, якої немає в публічному описі.
-3. Модератор або той, хто знайшов річ, перевіряє відповідь.
-4. Якщо підтвердження успішне, призначається місце та час видачі.
-5. Фактична видача відбувається через відповідальну особу школи.
-6. Модератор позначає річ як «Повернено».
-7. Персональні дані заявки видаляються або анонімізуються.
-
-**Для цінних речей:**
-
-Телефони, планшети, ключі, гаманці, ювелірні вироби видаються лише через адміністратора або відповідальну особу. Автоматична видача за повідомленням у боті заборонена.
+5. Original photos are stored only as long as necessary and are not publicly accessible.
 
 ---
 
-### Зберігання та видалення даних
+### Anonymity Rules
 
-Система має дотримуватися принципу обмеженого зберігання.
+Publicly, users must not see:
 
-**Рекомендована політика:**
+- Telegram username;
+- real name;
+- phone number;
+- child's class/grade, if it could identify them;
+- address;
+- other personal details.
 
-- активні оголошення зберігаються, наприклад, 30 днів;
-- після повернення речі персональні дані видаляються або анонімізуються;
-- фото видаляються після закриття справи, якщо не потрібні для аудиту;
-- повідомлення між користувачами зберігаються лише до завершення конкретної ситуації;
-- загальна статистика ведеться без персональних даних;
-- користувач або батьки можуть запросити видалення своїх даних.
+Instead, the system can use internal codes, for example:
+
+- `User #A12`
+- `Listing #F-245`
+- `Claim #R-091`
+
+The actual link between a user and a listing is visible only to the moderator or the system for operational purposes.
 
 ---
 
-## Ризики та способи їх зниження
+### Item Handover Rules
 
-| Ризик | Опис | Спосіб зниження |
+Returning an item must be controlled.
+
+**Basic process:**
+
+1. The user taps "This Is Mine".
+2. The bot asks for a unique detail not included in the public description.
+3. The moderator or finder reviews the answer.
+4. If verification succeeds, a pickup location and time are set.
+5. The physical handover takes place through a designated school staff member.
+6. The moderator marks the item as "Returned".
+7. Personal data associated with the claim is deleted or anonymized.
+
+**For valuable items:**
+
+Phones, tablets, keys, wallets, and jewelry are handed over only through an administrator or designated staff member. Automatic handover based solely on a bot message is prohibited.
+
+---
+
+### Data Retention and Deletion
+
+The system must adhere to the principle of limited retention.
+
+**Recommended policy:**
+
+- active listings are stored for, e.g., 30 days;
+- after an item is returned, personal data is deleted or anonymized;
+- photos are deleted after the case is closed, unless needed for auditing;
+- messages between users are stored only until the specific case is resolved;
+- general statistics are kept without personal data;
+- a user or parent can request deletion of their data.
+
+---
+
+## Risks and Mitigations
+
+| Risk | Description | Mitigation |
 |---|---|---|
-| Виток персональних даних через фото | На фото може бути ПІБ, телефон, адреса, документ | Обов’язкова модерація, редагування фото, заборона публікації чутливих зображень |
-| Розкриття особи через Telegram | Бот може показати username або ім’я профілю | Публічне використання внутрішніх кодів, заборона показу username |
-| Хибне претендування на річ | Користувач може видати чужу річ за свою | Перевірочна унікальна деталь, модерація, статус «на перевірці» |
-| Шахрайство | Зловмисник може спробувати отримати чужу річ | Виддача лише через адміністратора, журнал дій, перевірка для цінних речей |
-| Булінг через анонімний чат | Користувачі можуть писати образи або погрози | Шаблонні повідомлення, фільтри, кнопка «Скаржитися», блокування |
-| Спам і фейкові оголошення | Хтось може створити багато неправдивих записів | Ліміти, модерація, перевірка повторних порушень, запрошувальний код школи |
-| Надмірне зберігання даних | Система зберігає фото та імена занадто довго | Автоматичне архівування, видалення після закриття справи |
-| Необмежений доступ адміністратора | Один модератор бачить усі дані | Ролі, журнали дій, обмеження експорту, резервні адміністратори |
-| Хибні автоматичні збіги | Бот може неправильно зіставити речі | Автоматичний пошук лише як підказка, ручне підтвердження |
-| Залежність від Telegram | Платформа може бути недоступна або змінити правила | Резервне зберігання даних, план міграції, можливість веб-інтерфейсу |
-| Ризик для неповнолітніх | Діти можуть випадково розкрити особисті дані | Прості попередження, модерація, заборона збору ПІБ/телефону/адреси |
-| Конфлікт через невизначену процедуру | Незрозуміло, хто, де і як видає річ | Чіткий шкільний регламент, відповідальна особа, місце зберігання |
+| Personal data leak via photos | Photos may contain names, phone numbers, addresses, or documents | Mandatory moderation, photo editing, ban on publishing sensitive images |
+| Identity exposure via Telegram | Bot might display a username or profile name | Public use of internal codes, prohibition on displaying usernames |
+| False item claims | A user might claim someone else's item as their own | Unique verification detail, moderation, "under review" status |
+| Fraud | A bad actor might try to obtain someone else's item | Handover only via administrator, action log, strict verification for valuables |
+| Bullying via anonymous chat | Users might send insults or threats | Templated messages, filters, "Report" button, blocking |
+| Spam and fake listings | Someone might create many false entries | Rate limits, moderation, repeat-offense checks, school invite code |
+| Excessive data retention | System keeps photos and names for too long | Automatic archiving, deletion after case closure |
+| Unrestricted admin access | A single moderator sees all data | Role-based access, action logs, export limits, backup administrators |
+| False automatic matches | Bot might mismatch items | Automatic search as a suggestion only, manual confirmation required |
+| Dependency on Telegram | Platform may become unavailable or change policies | Data backups, migration plan, option for a web interface |
+| Risk to minors | Children might accidentally disclose personal data | Simple warnings, moderation, ban on collecting names/phones/addresses |
+| Conflict due to unclear procedure | Unclear who hands over the item, where, and how | Clear school regulations, designated staff member, defined storage location |
 
 ---
 
-## Сценарії тестування
+## Test Scenarios
 
-Перед запуском обов’язково потрібно протестувати не лише «щасливий шлях», а й проблемні ситуації.
+Before launch, it is essential to test not only the "happy path" but also edge and failure cases.
 
-### Приватність і дані
+### Privacy and Data
 
-- Користувач завантажує фото з видимим ПІБ.
-- На фото видно номер телефону.
-- На фото видно обличчя іншої дитини.
-- У описі користувач випадково вказує домашню адресу.
-- Бот намагається показати Telegram-username у публічній картці.
-- Повідомлення можна переслати так, що розкривається автор.
-- Користувач просить видалити свої дані.
-- Батьки просять видалити дані дитини.
+- User uploads a photo with a visible full name.
+- Phone number is visible in the photo.
+- Another child's face is visible in the photo.
+- User accidentally includes a home address in the description.
+- Bot attempts to display a Telegram username on a public card.
+- A message can be forwarded in a way that reveals the author.
+- User requests deletion of their data.
+- Parents request deletion of their child's data.
 
-### Пошук і зіставлення
+### Search and Matching
 
-- Знайдено синю куртку, загублено синю куртку.
-- Знайдено чорну куртку, але система помилково пропонує її як збіг.
-- Дві однакові ручки в одному класі.
-- Два телефони однакової моделі.
-- Загублений предмет описано надто загально.
-- Користувач не відповідає на сповіщення про збіг.
-- Оголошення створено вночі, модератор бачить його лише вранці.
-- Річ уже повернули, але запит «я загубив» досі активний.
-- Користувач редагує опис після публікації.
-- Батьки та дитина створюють дублі одного запиту.
+- Blue jacket found, blue jacket lost.
+- Black jacket found, but the system mistakenly suggests it as a match.
+- Two identical pens in the same classroom.
+- Two phones of the same model.
+- Lost item is described too vaguely.
+- User does not respond to a match notification.
+- Listing is created at night; moderator only sees it in the morning.
+- Item has already been returned, but the "I lost" request is still active.
+- User edits the description after publication.
+- Parents and child create duplicate requests for the same item.
 
-### Виддача та конфлікти
+### Handover and Conflicts
 
-- Двоє претендують на одну річ.
-- Один претендент знає очевидну деталь, інший — унікальну.
-- Користувач представляється батьками, але не може підтвердити.
-- Річ цінна: телефон, планшет, ключі.
-- Річ делікатна: ліки, гаманець.
-- Модератор сумнівається і відмовляє у видачі.
-- Власник не може прийти в школу кілька днів.
-- У базі статус «знайдено», але фізично речі немає.
-- Помилково позначено «повернено».
-- Потрібно скасувати статус «повернено».
+- Two people claim the same item.
+- One claimant knows an obvious detail, the other knows a unique one.
+- User claims to be a parent but cannot verify it.
+- Item is valuable: phone, tablet, keys.
+- Item is sensitive: medication, wallet.
+- Moderator has doubts and denies handover.
+- Owner cannot come to school for several days.
+- Database status is "found", but the item is physically missing.
+- Mistakenly marked as "returned".
+- Need to revert the "returned" status.
 
-### Зловживання
+### Abuse
 
-- Користувач створює 20 фейкових оголошень.
-- У тексті є посилання на сторонній сайт.
-- У тексті є номер телефону.
-- Користувач пише образи.
-- Користувач надсилає непристойне фото.
-- Користувач намагається отримати чужу річ.
-- Користувач копіює чуже фото з інтернету.
-- Користувач систематично порушує правила.
-- Адміністратор зловживає доступом.
-- Бот отримує спам через зовнішні інтеграції.
+- User creates 20 fake listings.
+- Text contains a link to an external website.
+- Text contains a phone number.
+- User writes insults.
+- User sends an inappropriate photo.
+- User tries to obtain someone else's item.
+- User copies someone else's photo from the internet.
+- User repeatedly violates rules.
+- Administrator abuses access.
+- Bot receives spam via external integrations.
 
-### Технічні та організаційні ситуації
+### Technical and Operational Situations
 
-- Telegram тимчасово недоступний.
-- Користувач видаляє акаунт у Telegram.
-- Бот перезавантажується.
-- База даних відновлена з резервної копії.
-- Токен бота змінено.
-- Адміністратор захворів і не модерує.
-- У школі свята, і ніхто не приймає речі.
-- Річ фізично є, але цифрового запису немає.
-- Цифровий запис є, але фізично речі немає.
-- Користувач не розуміє інструкцій бота.
-
----
-
-## Високорівневі сценарії використання
-
-### 1. Учень знайшов річ
-
-1. Учень відкриває бота.
-2. Обирає «Я знайшов».
-3. Вказує категорію, опис, місце.
-4. Додає фото.
-5. Бот відправляє оголошення на модерацію.
-6. Модератор перевіряє фото та текст.
-7. Оголошення публікується в стрічці знахідок.
+- Telegram is temporarily unavailable.
+- User deletes their Telegram account.
+- Bot restarts.
+- Database is restored from a backup.
+- Bot token is changed.
+- Administrator is sick and cannot moderate.
+- School holidays, and no one is accepting items.
+- Item is physically present, but there is no digital record.
+- Digital record exists, but the item is physically missing.
+- User does not understand the bot's instructions.
 
 ---
 
-### 2. Батьки шукають загублену річ
+## High-Level Use Cases
 
-1. Батьки відкривають бота.
-2. Обирають «Я загубив».
-3. Вказують опис речі, можливе місце та дату.
-4. Бот перевіряє можливі збіги.
-5. Якщо знайдено схожу річ, батькам надходить сповіщення.
-6. Батьки натискають «Це моє».
-7. Бот запитує унікальну деталь.
-8. Модератор підтверджує власність.
-9. Призначається місце та час видачі.
+### 1. Student Finds an Item
 
----
-
-### 3. Модератор обробляє нову знахідку
-
-1. Модератор отримує повідомлення про нове оголошення.
-2. Перевіряє фото, опис, місце.
-3. Якщо є особисті дані — відхиляє або просить редагувати.
-4. Якщо все нормально — підтверджує публікацію.
-5. Якщо оголошення є дублем — об’єднує або закриває.
+1. Student opens the bot.
+2. Selects "I Found Something".
+3. Specifies category, description, and location.
+4. Attaches a photo.
+5. Bot sends the listing for moderation.
+6. Moderator checks the photo and text.
+7. Listing is published in the found-items feed.
 
 ---
 
-### 4. Підтвердження власника
+### 2. Parents Search for a Lost Item
 
-1. Користувач натискає «Це моє».
-2. Бот показує запитання з унікальною деталлю.
-3. Користувач відповідає.
-4. Відповідь надходить модератору.
-5. Модератор порівнює з реальною річчю.
-6. Якщо підтверджено — створюється запис про видачу.
-7. Якщо ні — заявка відхиляється без розкриття даних інших претендентів.
-
----
-
-### 5. Фізичне повернення речі
-
-1. Власник приходить у визначене місце.
-2. Модератор або відповідальна особа перевіряє річ.
-3. Річ передається власнику.
-4. Модератор позначає оголошення як «Повернено».
-5. Бот закриває справу.
-6. Персональні дані видаляються або анонімізуються.
+1. Parents open the bot.
+2. Select "I Lost Something".
+3. Provide item description, possible location, and date.
+4. Bot checks for potential matches.
+5. If a similar item is found, parents receive a notification.
+6. Parents tap "This Is Mine".
+7. Bot asks for a unique detail.
+8. Moderator confirms ownership.
+9. Pickup location and time are scheduled.
 
 ---
 
-## Дорожня карта
+### 3. Moderator Processes a New Found Item
 
-### Фаза 0: Підготовка
-
-- Визначити школу-пілот.
-- Призначити модератора.
-- Узгодити фізичне місце зберігання речей.
-- Створити прості правила для користувачів.
-- Підготувати текст політики конфіденційності.
+1. Moderator receives a notification about a new listing.
+2. Checks photo, description, and location.
+3. If personal data is present — rejects or requests edits.
+4. If everything is fine — approves publication.
+5. If the listing is a duplicate — merges or closes it.
 
 ---
 
-### Фаза 1: MVP
+### 4. Owner Verification
 
-- Запуск Telegram-бота.
-- Створення оголошень «Я знайшов» і «Я загубив».
-- Стрічка знахідок.
-- Фільтри за категоріями.
-- Кнопка «Це моє».
-- Базова модерація.
-- Анонімний обмін повідомленнями через бота.
-- Статуси оголошень.
-
----
-
-### Фаза 2: Покращення
-
-- Автоматичні підказки про можливі збіги.
-- Редагування та скасування оголошень.
-- Нагадування користувачам.
-- Журнал видач.
-- Проста статистика для школи.
-- Покращення UX меню бота.
+1. User taps "This Is Mine".
+2. Bot displays a question about a unique detail.
+3. User answers.
+4. Answer is sent to the moderator.
+5. Moderator compares it against the actual item.
+6. If confirmed — a handover record is created.
+7. If not — the claim is rejected without disclosing other claimants' data.
 
 ---
 
-### Фаза 3: Масштабування
+### 5. Physical Return of the Item
 
-- Інтеграція з QR-кодами.
-- Тижневі дайджести.
-- Гейміфікація.
-- Мультишкільна підтримка.
-- Веб-інтерфейс або PWA.
-- Розширені аналітичні звіти.
+1. Owner arrives at the designated location.
+2. Moderator or designated staff member inspects the item.
+3. Item is handed over to the owner.
+4. Moderator marks the listing as "Returned".
+5. Bot closes the case.
+6. Personal data is deleted or anonymized.
 
 ---
 
-## Орієнтовний технічний стек
+## Roadmap
 
-Це не фінальне рішення, а попередній напрямок для наступного етапу проєктування.
+### Phase 0: Preparation
 
-### Клієнтська частина
+- Identify a pilot school.
+- Assign a moderator.
+- Agree on a physical storage location for items.
+- Create simple user guidelines.
+- Prepare the privacy policy text.
+
+---
+
+### Phase 1: MVP
+
+- Launch the Telegram bot.
+- Create "I Found Something" and "I Lost Something" listings.
+- Found-items feed.
+- Category filters.
+- "This Is Mine" button.
+- Basic moderation.
+- Anonymous messaging via the bot.
+- Listing statuses.
+
+---
+
+### Phase 2: Improvements
+
+- Automatic potential match suggestions.
+- Editing and canceling listings.
+- User reminders.
+- Handover log.
+- Basic school statistics.
+- Bot menu UX improvements.
+
+---
+
+### Phase 3: Scaling
+
+- QR code integration.
+- Weekly digests.
+- Gamification.
+- Multi-school support.
+- Web interface or PWA.
+- Advanced analytics reports.
+
+---
+
+## Tentative Tech Stack
+
+This is not a final decision, but a preliminary direction for the next design phase.
+
+### Client Side
 
 - Telegram Bot API.
-- Інлайн-кнопки.
-- Фото через Telegram media.
--possible webhook або long polling.
+- Inline buttons.
+- Photos via Telegram media.
+- Possible webhook or long polling.
 
-### Серверна частина
+### Server Side
 
-- Бекенд для обробки команд бота.
-- База даних для оголошень, користувачів, статусів і журналів.
-- Модуль модерації.
-- Модуль сповіщень.
-- Модуль видалення/анонімізації даних.
+- Backend for handling bot commands.
+- Database for listings, users, statuses, and logs.
+- Moderation module.
+- Notification module.
+- Data deletion/anonymization module.
 
-### Сховище
+### Storage
 
-- Об’єктне сховище для фото, якщо потрібно.
-- Реляційна база даних для структуризованих записів.
-- Логи та журнали дій.
+- Object storage for photos, if needed.
+- Relational database for structured records.
+- Logs and action histories.
 
-### Безпека
+### Security
 
-- Захист токену бота.
-- Валідація вхідних даних.
-- Обмеження частоти запитів.
-- Перевірка файлів.
-- Розподіл ролей.
-- Резервне копіювання.
-
----
-
-## Наступні кроки
-
-1. Детально прописати **user flow** для кожного типу користувача.
-2. Визначити точні тексти повідомлень бота.
-3. Спроєктувати структуру бази даних.
-4. Визначити правила модерації та SLA для адміністратора.
-5. Підготувати політику конфіденційності для школи.
-6. Обрати технологічний стек.
-7. Створити прототип і провести тестування на обмеженій групі.
+- Bot token protection.
+- Input data validation.
+- Rate limiting.
+- File validation.
+- Role-based access control.
+- Backups.
 
 ---
 
-## Лицензія
+## Next Steps
 
-Наразі не визначено. Для відкритого репозиторію можна обрати, наприклад, MIT License або іншу відповідну ліцензію.
+1. Write out the detailed **user flow** for each user type.
+2. Define exact bot message copy.
+3. Design the database schema.
+4. Define moderation rules and SLA for administrators.
+5. Prepare the school privacy policy.
+6. Choose the technology stack.
+7. Build a prototype and test it with a limited group.
+
+---
+
+## License
+
+Not yet determined. For an open repository, an option such as the MIT License or another suitable license can be chosen.
