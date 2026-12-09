@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FindBack — локальний прототип системи пошуку загублених речей у школі.">
+  <title>FindBack — знайдені речі</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" type="button" data-view="feed" aria-label="FindBack: перейти до знахідок">
+        <span class="brand-mark" aria-hidden="true">FB</span>
+        <span>FindBack</span>
+      </button>
+
+      <nav class="main-nav" aria-label="Основна навігація">
+        <button class="nav-button active" type="button" data-view="feed">Знахідки</button>
+        <button class="nav-button" type="button" data-view="lost">Я загубив</button>
+        <button class="nav-button" type="button" data-view="found">Я знайшов</button>
+      </nav>
+
+      <label class="role-control" for="role-select">
+        <span>Режим</span>
+        <select id="role-select">
+          <option value="public">Користувач</option>
+          <option value="moderator">Модератор</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="view active" id="feed-view" aria-labelledby="feed-heading">
+      <div class="view-heading">
+        <div>
+          <p class="eyebrow">Шкільні знахідки</p>
+          <h1 id="feed-heading">Що знайшли в школі</h1>
+        </div>
+        <button class="button primary" type="button" data-view="found">Повідомити про знахідку</button>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Фільтр знахідок за категорією">
+        <label for="category-filter">Категорія</label>
+        <select id="category-filter">
+          <option value="all">Усі категорії</option>
+          <option value="Одяг">Одяг</option>
+          <option value="Електроніка">Електроніка</option>
+          <option value="Канцелярія">Канцелярія</option>
+          <option value="Аксесуари">Аксесуари</option>
+          <option value="Спорт">Спорт</option>
+          <option value="Інше">Інше</option>
+        </select>
+        <button class="text-button" id="reset-filter" type="button">Скинути</button>
+      </div>
+
+      <div id="feed-status" class="status-message" role="status" aria-live="polite"></div>
+      <div id="items-grid" class="items-grid"></div>
+    </section>
+
+    <section class="view" id="lost-view" aria-labelledby="lost-heading" hidden>
+      <div class="view-heading">
+        <div>
+          <p class="eyebrow">Запит про втрату</p>
+          <h1 id="lost-heading">Я загубив річ</h1>
+        </div>
+      </div>
+
+      <div class="form-layout">
+        <form id="lost-form" class="panel form-panel" novalidate>
+          <p class="form-note">Не вказуйте ПІБ, номер телефону, адресу чи інші особисті дані.</p>
+
+          <div class="field">
+            <label for="lost-category">Категорія <span aria-hidden="true">*</span></label>
+            <select id="lost-category" name="category" required>
+              <option value="">Оберіть категорію</option>
+              <option value="Одяг">Одяг</option>
+              <option value="Електроніка">Електроніка</option>
+              <option value="Канцелярія">Канцелярія</option>
+              <option value="Аксесуари">Аксесуари</option>
+              <option value="Спорт">Спорт</option>
+              <option value="Інше">Інше</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="lost-description">Опис і особливі прикмети <span aria-hidden="true">*</span></label>
+            <textarea id="lost-description" name="description" rows="4" minlength="10" maxlength="300" required placeholder="Наприклад: синій рюкзак із жовтим значком"></textarea>
+            <small>Щонайменше 10 символів.</small>
+          </div>
+
+          <div class="field">
+            <label for="lost-location">Можливе місце в школі <span aria-hidden="true">*</span></label>
+            <input id="lost-location" name="location" type="text" minlength="3" maxlength="100" required placeholder="Наприклад: роздягальня 2 поверх">
+          </div>
+
+          <div class="field">
+            <label for="lost-date">Орієнтовна дата</label>
+            <input id="lost-date" name="date" type="date">
+          </div>
+
+          <div id="lost-errors" class="form-errors" role="alert"></div>
+          <button class="button primary full-width" type="submit">Знайти можливі збіги</button>
+        </form>
+
+        <aside class="panel matches-panel" aria-labelledby="matches-heading">
+          <h2 id="matches-heading">Можливі збіги</h2>
+          <div id="matches-results">
+            <p class="muted">Створіть запит, щоб перевірити схожі знахідки.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="found-view" aria-labelledby="found-heading" hidden>
+      <div class="view-heading">
+        <div>
+          <p class="eyebrow">Повідомити про знахідку</p>
+          <h1 id="found-heading">Я знайшов річ</h1>
+        </div>
+      </div>
+
+      <form id="found-form" class="panel form-panel form-wide" novalidate>
+        <p class="form-note">Річ буде прихована зі стрічки до перевірки модератора. Не завантажуйте фото з особистими даними.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="found-category">Категорія <span aria-hidden="true">*</span></label>
+            <select id="found-category" name="category" required>
+              <option value="">Оберіть категорію</option>
+              <option value="Одяг">Одяг</option>
+              <option value="Електроніка">Електроніка</option>
+              <option value="Канцелярія">Канцелярія</option>
+              <option value="Аксесуари">Аксесуари</option>
+              <option value="Спорт">Спорт</option>
+              <option value="Інше">Інше</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="found-location">Місце знахідки <span aria-hidden="true">*</span></label>
+            <input id="found-location" name="location" type="text" minlength="3" maxlength="100" required placeholder="Наприклад: кабінет 204">
+          </div>
+
+          <div class="field field-span">
+            <label for="found-description">Короткий опис <span aria-hidden="true">*</span></label>
+            <textarea id="found-description" name="description" rows="4" minlength="10" maxlength="300" required placeholder="Наприклад: сірий пенал із жовтими замками"></textarea>
+          </div>
+
+          <div class="field field-span">
+            <label for="found-photo">Фото речі <span aria-hidden="true">*</span></label>
+            <input id="found-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+            <small>JPEG, PNG або WebP. Лише попередній перегляд буде збережено локально.</small>
+            <img id="photo-preview" class="photo-preview" alt="Попередній перегляд фото знахідки" hidden>
+          </div>
+
+          <div class="field field-span">
+            <label for="found-note">Примітка для модератора</label>
+            <textarea id="found-note" name="note" rows="3" maxlength="300" placeholder="Наприклад: річ тимчасово зберігається на вахті"></textarea>
+          </div>
+        </div>
+
+        <div id="found-errors" class="form-errors" role="alert"></div>
+        <button class="button primary" type="submit">Надіслати на перевірку</button>
+      </form>
+    </section>
+
+    <section class="view" id="moderator-view" aria-labelledby="moderator-heading" hidden>
+      <div class="view-heading">
+        <div>
+          <p class="eyebrow">Демонстрація локальної ролі</p>
+          <h1 id="moderator-heading">Черга модератора</h1>
+        </div>
+      </div>
+
+      <div class="moderator-layout">
+        <section class="panel" aria-labelledby="pending-listings-heading">
+          <h2 id="pending-listings-heading">Оголошення на перевірці</h2>
+          <div id="pending-items"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="claims-heading">
+          <h2 id="claims-heading">Заявки «Це моє»</h2>
+          <div id="claims-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="claim-dialog" aria-labelledby="claim-heading">
+    <form id="claim-form" method="dialog" novalidate>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Приватна перевірка</p>
+          <h2 id="claim-heading">Ця річ належить мені</h2>
+        </div>
+        <button class="icon-button" type="button" id="close-claim" aria-label="Закрити вікно">×</button>
+      </div>
+      <input id="claim-item-id" type="hidden">
+      <div class="field">
+        <label for="claim-detail">Унікальна деталь речі <span aria-hidden="true">*</span></label>
+        <textarea id="claim-detail" rows="4" minlength="5" maxlength="200" required placeholder="Наприклад: малюнок усередині або номер етикетки"></textarea>
+        <small>Ця деталь зберігається лише в поточній сесії браузера та видаляється після повернення або скасування заяви.</small>
+      </div>
+      <div id="claim-errors" class="form-errors" role="alert"></div>
+      <button class="button primary full-width" type="submit">Надіслати заяву на перевірку</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
