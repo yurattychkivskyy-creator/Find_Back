@@ -122,4 +122,5 @@ Approved requirements are the source of expected behavior. The Telegram-bot requ
 
 ## 10. Suggested Execution Notes
 
-Before further execution, use a clean browser profile, clear `findback.prototype.v1`, and record the browser name and version. Prepare valid JPEG, PNG, and WebP files plus an unsupported file and a file larger than 5 MB. Test each boundary case separately and preserve screenshots or trace text for browser failures. Do not add real student names, phone numbers, addresses, faces, or sensitive documents to test images.
+Before further execution, use a clean browser profile, clear `findback.prototype.v1`, and record the browser name and version. Prepare valid JPEG, PNG, and WebP files plus an unsupported file and a file larger than 5 MB. Test each boundary case separately and preserve screenshots or trace text for browser failures. Do not add real student names, phone numbers, addresses, faces, or sensitive documents to test images..
+
